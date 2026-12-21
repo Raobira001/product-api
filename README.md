@@ -35,5 +35,3 @@ Keep the server running and open a second terminal.
     Invoke-RestMethod -Method Delete -Uri http://localhost:3000/products/1
 
 You can also send the same requests with Postman.
-
-Example body: `{ "name": "Rice", "price": 5000 }`

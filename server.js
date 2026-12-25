@@ -58,7 +58,7 @@ app.put('/products/:id', (req, res) => {
   if (price !== undefined) product.price = price;
   res.json(product);
 });
-
+if (name !== undefined && (typeof name !== 'string' || !name.trim())) {
 // Delete a product
 app.delete('/products/:id', (req, res) => {
   const product = findProduct(req.params.id);

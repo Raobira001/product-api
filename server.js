@@ -6,11 +6,22 @@ const PORT = process.env.PORT || 3000;
 // Read JSON sent in the request body
 app.use(express.json());
 
+// Middleware: log every request
+app.use((req, res, next) => {
+  console.log(`${req.method} ${req.url}`);
+  next();
+});
+
 // In-memory storage (resets when the server restarts)
-let products = [];
-let nextId = 1;
+let products = [{ id: 1, name: 'Rice', price: 5000 }];
+let nextId = 2;
 
 const findProduct = (id) => products.find((p) => p.id === Number(id));
+
+// Root route: quick check that the API is running
+app.get('/', (req, res) => {
+  res.send('API is running');
+});
 
 // Create a product
 app.post('/products', (req, res) => {
@@ -58,7 +69,7 @@ app.put('/products/:id', (req, res) => {
   if (price !== undefined) product.price = price;
   res.json(product);
 });
-if (name !== undefined && (typeof name !== 'string' || !name.trim())) {
+
 // Delete a product
 app.delete('/products/:id', (req, res) => {
   const product = findProduct(req.params.id);
